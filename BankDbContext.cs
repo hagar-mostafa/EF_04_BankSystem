@@ -85,7 +85,7 @@ e.Navigation(b => b.Manager).IsRequired();
                  .WithMany(a => a.Transactions)
                  .HasForeignKey(t => t.AccountNumber)
                  .IsRequired()
-                 // using restrict because when transaction is deleted, the account should not be deleted and Safe choice for important data
+                 // Restrict: an account that has transactions can't be deleted
                  .OnDelete(DeleteBehavior.Restrict);
             });
 
